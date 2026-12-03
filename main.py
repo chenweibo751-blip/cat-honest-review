@@ -1,0 +1,31 @@
+#!/usr/bin/env python3
+"""Cat's Honest Review — one line only.
+
+Writes exactly one sentence (<=120 chars) to /output/entry.txt:
+the honest review a cat would give its human, covering the food
+service, the closed doors, the laptop that is now a bed, and the
+3am zoomies policy.
+"""
+
+import os
+import stat
+
+SENTENCE = (
+    "Slow food service, shut doors, a stolen warm laptop bed, "
+    "and a 3am zoomies ban \u2014 two stars, but I'd nap here again."
+)
+
+
+def main() -> None:
+    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    os.makedirs(output_dir, exist_ok=True)
+    os.chmod(output_dir, 0o755)
+    path = os.path.join(output_dir, "entry.txt")
+    data = SENTENCE.encode("utf-8")
+    with open(path, "wb") as f:
+        f.write(data)
+    os.chmod(path, 0o644)
+
+
+if __name__ == "__main__":
+    main()
