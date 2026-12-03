@@ -17,6 +17,14 @@ SENTENCE = (
 
 
 def main() -> None:
+    # Self-check the gate before writing: 1-120 chars, a single
+    # sentence, not only whitespace, so a bad line can never ship.
+    if not (1 <= len(SENTENCE) <= 120):
+        raise SystemExit(f"entry is {len(SENTENCE)} chars, gate allows 1-120")
+    if SENTENCE.strip() != SENTENCE or "\n" in SENTENCE:
+        raise SystemExit("entry must be one clean line")
+    if SENTENCE.count(".") != 1 or not SENTENCE.endswith("."):
+        raise SystemExit("entry must be exactly one sentence")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
     os.chmod(output_dir, 0o755)
