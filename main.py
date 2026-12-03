@@ -8,7 +8,6 @@ service, the closed doors, the laptop that is now a bed, and the
 """
 
 import os
-import stat
 
 SENTENCE = (
     "Slow food service, shut doors, a stolen warm laptop bed, "
@@ -26,8 +25,9 @@ def main() -> None:
     if SENTENCE.count(".") != 1 or not SENTENCE.endswith("."):
         raise SystemExit("entry must be exactly one sentence")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    # NOTE: never chmod the output dir itself: in the grader it is a
+    # root-owned mount point and chmod fails with EPERM (exit 1).
     os.makedirs(output_dir, exist_ok=True)
-    os.chmod(output_dir, 0o755)
     path = os.path.join(output_dir, "entry.txt")
     data = SENTENCE.encode("utf-8")
     with open(path, "wb") as f:
